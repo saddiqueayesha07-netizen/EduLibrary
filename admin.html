@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduLibrary | Admin Panel</title>
+
+    <link rel="stylesheet" href="design.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <header>
+        <h2>EduLibrary <span>Admin</span></h2>
+        <button id="logoutBtn" type="button">Logout</button>
+    </header>
+
+    <main>
+
+        <h1>Welcome, Admin!</h1>
+        <p>Manage your educational books and notes.</p>
+
+        <!-- ADD NEW NOTE -->
+
+        <section class="admin-card">
+
+            <h2>Add New Note</h2>
+
+            <form id="noteForm">
+
+                <h3>English Content</h3>
+
+                <input
+                    type="text"
+                    id="noteTitle"
+                    placeholder="Note Title (English)"
+                    required
+                >
+
+                <textarea
+                    id="noteDescription"
+                    placeholder="Note Description (English)"
+                    required
+                ></textarea>
+
+
+                <h3>Urdu Content</h3>
+
+                <input
+                    type="text"
+                    id="noteTitleUr"
+                    placeholder="نوٹ کا عنوان اردو میں"
+                    required
+                    dir="rtl"
+                    style="font-family: 'Noto Nastaliq Urdu', serif;"
+                >
+
+                <textarea
+                    id="noteDescriptionUr"
+                    placeholder="نوٹ کی تفصیل اردو میں"
+                    required
+                    dir="rtl"
+                    style="font-family: 'Noto Nastaliq Urdu', serif;"
+                ></textarea>
+
+
+                <h3>Note Details</h3>
+
+                <input
+                    type="text"
+                    id="noteSubject"
+                    placeholder="Subject"
+                    required
+                >
+
+                <select id="noteCategory" required>
+
+                    <option value="">Select Note Category</option>
+
+                    <option value="programming">Programming & Development</option>
+
+                    <option value="web-development">Web Development</option>
+
+                    <option value="mobile-development">Mobile Application Development</option>
+
+                    <option value="database">Database Management</option>
+
+                    <option value="networking">Networking & System Administration</option>
+
+                    <option value="information-security">Information Security</option>
+
+                    <option value="software-engineering">Software Engineering</option>
+
+                    <option value="algorithms">Algorithms & Data Structures</option>
+
+                </select>
+
+                <input
+                    type="text"
+                    id="noteFile"
+                    placeholder="PDF Path e.g. notes/computer-science.pdf"
+                    required
+                >
+
+                <button type="submit" id="addNoteBtn">
+                    Add Note
+                </button>
+
+            </form>
+
+        </section>
+
+
+        <!-- MANAGE NOTES -->
+
+        <section class="admin-card">
+
+            <h2>Manage Notes</h2>
+
+            <div id="notesList">
+                Loading notes...
+            </div>
+
+        </section>
+
+    </main>
+
+    <script type="module" src="admin.js"></script>
+
+</body>
+</html>

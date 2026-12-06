@@ -1,0 +1,548 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Login - EduLibrary</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 25px;
+            background: linear-gradient(135deg, #F5F1FF, #E5EFFF);
+        }
+
+        .container {
+            width: 100%;
+            max-width: 950px;
+            min-height: 570px;
+            display: flex;
+            background: white;
+            border-radius: 22px;
+            overflow: hidden;
+            box-shadow: 0 15px 45px rgba(75, 50, 130, 0.15);
+        }
+
+        .welcome-panel {
+            width: 42%;
+            padding: 50px 35px;
+            background: linear-gradient(145deg, #7952D6, #4E35A5);
+            color: white;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            text-align: center;
+        }
+
+        .welcome-panel .logo {
+            font-size: 30px;
+            font-weight: 800;
+            margin-bottom: 30px;
+        }
+
+        .welcome-panel .logo span {
+            color: #C9E7FF;
+        }
+
+        .welcome-panel .book-icon {
+            font-size: 75px;
+            margin-bottom: 20px;
+        }
+
+        .welcome-panel h2 {
+            font-size: 27px;
+            margin-bottom: 15px;
+        }
+
+        .welcome-panel p {
+            font-size: 13px;
+            line-height: 1.8;
+            color: #EEE8FF;
+        }
+
+        .form-panel {
+            width: 58%;
+            padding: 45px 55px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .form-panel h1 {
+            font-size: 29px;
+            color: #30204F;
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            color: #888;
+            font-size: 13px;
+            margin-bottom: 25px;
+        }
+
+        .form-box {
+            display: none;
+        }
+
+        .form-box.active {
+            display: block;
+        }
+
+        .input-group {
+            margin-bottom: 17px;
+        }
+
+        .input-group label {
+            display: block;
+            color: #44345E;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 7px;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 13px 14px;
+            border: 1px solid #DDD5ED;
+            border-radius: 9px;
+            outline: none;
+            font-size: 13px;
+            background: #FCFBFF;
+            transition: 0.3s;
+        }
+
+        .input-group input:focus {
+            border-color: #7952D6;
+            box-shadow: 0 0 0 3px rgba(121, 82, 214, 0.1);
+        }
+
+        .password-box {
+            position: relative;
+        }
+
+        .password-box input {
+            padding-right: 65px;
+        }
+
+        .show-password {
+            position: absolute;
+            right: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            border: none;
+            background: none;
+            color: #7952D6;
+            font-size: 11px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .main-btn {
+            width: 100%;
+            padding: 13px;
+            margin-top: 8px;
+            border: none;
+            border-radius: 9px;
+            background: #7952D6;
+            color: white;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .main-btn:hover {
+            background: #603BB7;
+            transform: translateY(-2px);
+        }
+
+        .switch-text {
+            text-align: center;
+            font-size: 13px;
+            color: #777;
+            margin-top: 22px;
+        }
+
+        .switch-text button {
+            border: none;
+            background: none;
+            color: #7952D6;
+            font-weight: 700;
+            cursor: pointer;
+            font-size: 13px;
+        }
+
+        .back-home {
+            display: inline-block;
+            margin-top: 22px;
+            text-align: center;
+            color: #7952D6;
+            font-size: 13px;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .back-home:hover {
+            text-decoration: underline;
+        }
+
+        @media (max-width: 700px) {
+            .container {
+                flex-direction: column;
+                max-width: 430px;
+            }
+
+            .welcome-panel {
+                width: 100%;
+                padding: 30px 20px;
+            }
+
+            .welcome-panel .logo {
+                font-size: 25px;
+                margin-bottom: 15px;
+            }
+
+            .welcome-panel .book-icon {
+                font-size: 45px;
+                margin-bottom: 10px;
+            }
+
+            .welcome-panel h2 {
+                font-size: 22px;
+            }
+
+            .form-panel {
+                width: 100%;
+                padding: 35px 25px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <div class="welcome-panel">
+
+            <div class="logo">
+                Edu<span>Library</span>
+            </div>
+
+            <div class="book-icon">📚</div>
+
+            <h2>Welcome to EduLibrary!</h2>
+
+            <p>
+                Your learning journey starts here.
+                Explore educational books, helpful notes
+                and unlimited opportunities to learn.
+            </p>
+
+        </div>
+
+        <div class="form-panel">
+
+            <!-- LOGIN FORM -->
+
+            <div class="form-box active" id="loginForm">
+
+                <h1>Welcome Back!</h1>
+
+                <p class="subtitle">
+                    Login to continue your learning journey.
+                </p>
+
+                <form id="loginFormElement">
+
+                    <div class="input-group">
+
+                        <label>Email Address</label>
+
+                        <input type="email" id="loginEmail"
+                            placeholder="Enter your email" required>
+
+                    </div>
+
+                    <div class="input-group">
+
+                        <label>Password</label>
+
+                        <div class="password-box">
+
+                            <input type="password" id="loginPassword"
+                                placeholder="Enter your password" required>
+
+                            <button type="button" class="show-password"
+                                onclick="togglePassword('loginPassword', this)">
+                                Show
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                    <button type="submit" class="main-btn">
+                        Login →
+                    </button>
+
+                </form>
+
+                <p class="switch-text">
+                    Don't have an account?
+                    <button type="button" onclick="showSignup()">
+                        Sign Up
+                    </button>
+                </p>
+
+            </div>
+
+            <!-- SIGNUP FORM -->
+
+            <div class="form-box" id="signupForm">
+
+                <h1>Create Account</h1>
+
+                <p class="subtitle">
+                    Join EduLibrary and start learning today.
+                </p>
+
+                <form id="signupFormElement">
+
+                    <div class="input-group">
+
+                        <label>Full Name</label>
+
+                        <input type="text" id="signupName"
+                            placeholder="Enter your full name" required>
+
+                    </div>
+
+                    <div class="input-group">
+
+                        <label>Email Address</label>
+
+                        <input type="email" id="signupEmail"
+                            placeholder="Enter your email" required>
+
+                    </div>
+
+                    <div class="input-group">
+
+                        <label>Password</label>
+
+                        <div class="password-box">
+
+                            <input type="password" id="signupPassword"
+                                placeholder="Create a password"
+                                minlength="6" required>
+
+                            <button type="button" class="show-password"
+                                onclick="togglePassword('signupPassword', this)">
+                                Show
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                    <div class="input-group">
+
+                        <label>Confirm Password</label>
+
+                        <div class="password-box">
+
+                            <input type="password" id="confirmPassword"
+                                placeholder="Confirm your password"
+                                minlength="6" required>
+
+                            <button type="button" class="show-password"
+                                onclick="togglePassword('confirmPassword', this)">
+                                Show
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                    <button type="submit" class="main-btn">
+                        Create Account →
+                    </button>
+
+                </form>
+
+                <p class="switch-text">
+                    Already have an account?
+                    <button type="button" onclick="showLogin()">
+                        Login
+                    </button>
+                </p>
+
+            </div>
+
+            <a href="index.html" class="back-home">
+                ← Back to EduLibrary Home
+            </a>
+
+        </div>
+
+    </div>
+
+    <!-- FIREBASE AUTHENTICATION -->
+
+    <script type="module">
+
+        import { auth } from "./firebase.js";
+
+        import {
+            createUserWithEmailAndPassword,
+            signInWithEmailAndPassword,
+            updateProfile
+        } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+
+
+        // Switch to Signup
+
+        window.showSignup = function () {
+
+            document.getElementById("loginForm").classList.remove("active");
+
+            document.getElementById("signupForm").classList.add("active");
+
+        };
+
+
+        // Switch to Login
+
+        window.showLogin = function () {
+
+            document.getElementById("signupForm").classList.remove("active");
+
+            document.getElementById("loginForm").classList.add("active");
+
+        };
+
+
+        // Show and Hide Password
+
+        window.togglePassword = function (inputId, button) {
+
+            const input = document.getElementById(inputId);
+
+            if (input.type === "password") {
+
+                input.type = "text";
+                button.textContent = "Hide";
+
+            } else {
+
+                input.type = "password";
+                button.textContent = "Show";
+
+            }
+
+        };
+
+
+        // Signup with Firebase
+
+        document.getElementById("signupFormElement")
+            .addEventListener("submit", async function (event) {
+
+                event.preventDefault();
+
+                const name = document.getElementById("signupName").value.trim();
+
+                const email = document.getElementById("signupEmail").value.trim();
+
+                const password = document.getElementById("signupPassword").value;
+
+                const confirmPassword = document.getElementById("confirmPassword").value;
+
+                if (!name) {
+                    alert("Please enter your full name.");
+                    return;
+                }
+
+                if (password !== confirmPassword) {
+                    alert("Passwords do not match!");
+                    return;
+                }
+
+                try {
+
+                    const userCredential = await createUserWithEmailAndPassword(
+                        auth,
+                        email,
+                        password
+                    );
+
+                    await updateProfile(userCredential.user, {
+                        displayName: name
+                    });
+
+                    alert("Account created successfully!");
+
+                    window.location.href = "index.html";
+
+                } catch (error) {
+
+                    console.error("Signup error:", error);
+
+                    alert(error.message);
+
+                }
+
+            });
+
+
+        // Login with Firebase
+
+        document.getElementById("loginFormElement")
+            .addEventListener("submit", async function (event) {
+
+                event.preventDefault();
+
+                const email = document.getElementById("loginEmail").value.trim();
+
+                const password = document.getElementById("loginPassword").value;
+
+                try {
+
+                    await signInWithEmailAndPassword(auth, email, password);
+
+                    alert("Login successful!");
+
+                    window.location.href = "index.html";
+
+                } catch (error) {
+
+                    console.error("Login error:", error);
+
+                    alert(error.message);
+
+                }
+
+            });
+
+    </script>
+
+</body>
+
+</html>

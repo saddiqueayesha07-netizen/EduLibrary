@@ -1,0 +1,534 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>EduLibrary - Learn Today, Grow Tomorrow</title>
+
+    <link rel="stylesheet" href="design.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <header class="navbar">
+
+        <div class="logo">
+            Edu<span>Library</span>
+        </div>
+
+        <button class="menu-toggle" id="menuToggle"
+            type="button" aria-label="Open navigation menu"
+            aria-expanded="false">
+            ☰
+        </button>
+
+        <nav class="nav-links" id="navLinks">
+
+            <a href="#home" class="active">Home</a>
+            <a href="#library">Books</a>
+            <a href="#favorites">Favorites ⭐</a>
+            <a href="#notes">Notes</a>
+            <a href="#about">About</a>
+            <a href="#contact">Contact</a>
+            <a href="#library" class="nav-btn">Explore Library</a>
+            <a href="login.html" class="nav-btn">Login / Sign Up</a>
+
+            <button id="languageToggle" class="language-toggle" type="button">
+                اردو
+            </button>
+
+            <button id="themeToggle" class="theme-toggle" type="button"
+                aria-label="Switch to dark mode">
+                🌙
+            </button>
+
+        </nav>
+
+    </header>
+
+
+    <!-- HERO SECTION -->
+    <section class="hero" id="home">
+
+        <div class="hero-content">
+
+            <span class="hero-tag">YOUR DIGITAL LEARNING PARTNER</span>
+
+            <h1>
+                Discover Knowledge.
+                <span>Unlock Your Future.</span>
+            </h1>
+
+            <p>
+                Explore free educational books, study notes and learning
+                resources. Everything you need to improve your knowledge
+                is available in one place.
+            </p>
+
+            <div class="hero-buttons">
+
+                <a href="#library" class="btn btn-primary">
+                    Explore Books
+                </a>
+
+                <a href="#notes" class="btn btn-secondary">
+                    Browse Notes
+                </a>
+
+            </div>
+
+            <div class="hero-stats">
+
+                <div class="stat">
+                    <h3>🌍</h3>
+                    <p>Worldwide Books</p>
+                </div>
+
+                <div class="stat">
+                    <h3>04</h3>
+                    <p>Notes</p>
+                </div>
+
+                <div class="stat">
+                    <h3>100%</h3>
+                    <p>Learning</p>
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="hero-image">
+
+            <div class="book-circle">📚</div>
+
+            <div class="floating-card">
+                📖 Free Books
+            </div>
+
+            <div class="floating-card">
+                ✨ Learn Every Day
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- SMART LEARNING SEARCH -->
+    <section id="smartSearch" class="smart-search-section">
+
+        <div class="smart-search-content">
+
+            <h2>🔍 Smart Learning Search</h2>
+
+            <p>
+                Search any topic and discover free books
+                from around the world.
+            </p>
+
+            <div class="smart-search-box">
+
+                <input
+                    type="text"
+                    id="smartSearchInput"
+                    placeholder="Search any topic... e.g. Web Development"
+                >
+
+                <button id="smartSearchBtn" type="button">
+                    Search
+                </button>
+
+            </div>
+
+            <div id="smartSearchResults"></div>
+
+        </div>
+
+    </section>
+
+
+    <!-- PROFESSIONAL IT CATEGORIES SECTION -->
+    <section class="categories" id="books">
+
+        <div class="section-heading">
+            <h2>Explore <span>IT Categories</span></h2>
+            <p>Explore technology subjects and improve your technical knowledge.</p>
+        </div>
+
+        <div class="category-grid">
+
+            <div class="category-card">
+                <div class="icon">💻</div>
+                <h3>Programming & Development</h3>
+                <p>Learn Java, Python, programming concepts and coding skills.</p>
+                <a href="#notes" data-jump-notes="programming">Explore →</a>
+            </div>
+
+            <div class="category-card">
+                <div class="icon">🌐</div>
+                <h3>Web Development</h3>
+                <p>Explore HTML, CSS, JavaScript and modern web technologies.</p>
+                <a href="#notes" data-jump-notes="web-development">Explore →</a>
+            </div>
+
+            <div class="category-card">
+                <div class="icon">📱</div>
+                <h3>Mobile Application Development</h3>
+                <p>Learn Android development, Java and mobile app concepts.</p>
+                <a href="#notes" data-jump-notes="mobile-development">Explore →</a>
+            </div>
+
+            <div class="category-card">
+                <div class="icon">🗄️</div>
+                <h3>Database Management</h3>
+                <p>Understand SQL, DBMS, database design and data management.</p>
+                <a href="#notes" data-jump-notes="database">Explore →</a>
+            </div>
+
+            <div class="category-card">
+                <div class="icon">🔗</div>
+                <h3>Networking & System Administration</h3>
+                <p>Explore computer networks, servers and system administration.</p>
+                <a href="#notes" data-jump-notes="networking">Explore →</a>
+            </div>
+
+            <div class="category-card">
+                <div class="icon">🔐</div>
+                <h3>Information Security</h3>
+                <p>Learn cybersecurity, data protection and security concepts.</p>
+                <a href="#notes" data-jump-notes="information-security">Explore →</a>
+            </div>
+
+            <div class="category-card">
+                <div class="icon">⚙️</div>
+                <h3>Software Engineering</h3>
+                <p>Understand software development, testing and project management.</p>
+                <a href="#notes" data-jump-notes="software-engineering">Explore →</a>
+            </div>
+
+            <div class="category-card">
+                <div class="icon">🧠</div>
+                <h3>Algorithms & Data Structures</h3>
+                <p>Explore problem-solving, algorithms and data structures.</p>
+                <a href="#notes" data-jump-notes="algorithms">Explore →</a>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- WORLDWIDE BOOK LIBRARY -->
+    <section class="categories" id="library">
+
+        <div class="section-heading">
+
+            <h2>Free <span>Worldwide Book Library</span></h2>
+
+            <p>
+                Discover publicly accessible books from different subjects
+                and explore free educational resources.
+            </p>
+
+        </div>
+
+        <div class="book-search-container" hidden>
+
+            <input type="text" id="bookSearch"
+                placeholder="Search books..."
+                aria-label="Search books">
+
+        </div>
+
+        <div class="filter-container" id="bookFilters" hidden>
+
+            <button class="filter-btn active" data-filter="all" type="button">
+                All Books
+            </button>
+
+            <button class="filter-btn" data-filter="computer-science" type="button">
+                Computer Science
+            </button>
+
+            <button class="filter-btn" data-filter="web-development" type="button">
+                Web Development
+            </button>
+
+            <button class="filter-btn" data-filter="database" type="button">
+                Database
+            </button>
+
+            <button class="filter-btn" data-filter="mathematics" type="button">
+                Mathematics
+            </button>
+
+        </div>
+
+        <div class="category-grid" id="bookGrid"></div>
+
+        <p id="noBooksMessage" class="no-books-message" hidden>
+            Search for a topic above to discover free books.
+        </p>
+
+    </section>
+
+
+    <!-- FAVORITES SECTION -->
+    <section class="categories" id="favorites">
+
+        <div class="section-heading">
+            <h2>My <span>Favorite Books ⭐</span></h2>
+            <p>Your favourite books, saved in one place.</p>
+        </div>
+
+        <div class="category-grid" id="favoritesGrid"></div>
+
+        <p id="noFavoritesMessage" class="no-books-message">
+            You haven't added any favorite books yet. ❤️
+        </p>
+
+    </section>
+
+
+    <!-- NOTES LIBRARY SECTION -->
+    <section class="categories" id="notes">
+
+        <div class="section-heading">
+            <h2>Our <span>Notes Library</span></h2>
+            <p>Find helpful subject-wise notes for your studies.</p>
+        </div>
+
+
+        <!-- NOTES SEARCH BOX -->
+        <div class="book-search-container">
+
+            <input
+                type="text"
+                id="noteSearch"
+                placeholder="🔍 Search your notes..."
+                aria-label="Search notes"
+            >
+
+        </div>
+
+
+        <!-- WORLDWIDE NOTES SEARCH -->
+        <div class="worldwide-notes-search">
+
+            <h3>🌍 Worldwide Study Resources</h3>
+
+            <p>
+                Search educational resources from trusted learning websites
+                around the world.
+            </p>
+
+            <div class="book-search-container">
+
+                <input
+                    type="text"
+                    id="worldwideNotesInput"
+                    placeholder="Search any subject... e.g. Information Security"
+                    aria-label="Search worldwide study resources"
+                >
+
+                <button type="button" id="worldwideNotesBtn">
+                    Search Worldwide →
+                </button>
+
+            </div>
+
+            <div id="worldwideNotesResults"></div>
+
+        </div>
+
+
+        <!-- NOTES FILTERS -->
+        <div class="filter-container" id="notesFilters">
+
+            <button class="filter-btn active" data-filter="all" type="button">
+                All Notes
+            </button>
+
+            <button class="filter-btn" data-filter="programming" type="button">
+                Programming & Development
+            </button>
+
+            <button class="filter-btn" data-filter="web-development" type="button">
+                Web Development
+            </button>
+
+            <button class="filter-btn" data-filter="mobile-development" type="button">
+                Mobile Application
+            </button>
+
+            <button class="filter-btn" data-filter="database" type="button">
+                Database Management
+            </button>
+
+            <button class="filter-btn" data-filter="networking" type="button">
+                Networking & System Administration
+            </button>
+
+            <button class="filter-btn" data-filter="information-security" type="button">
+                Information Security
+            </button>
+
+            <button class="filter-btn" data-filter="software-engineering" type="button">
+                Software Engineering
+            </button>
+
+            <button class="filter-btn" data-filter="algorithms" type="button">
+                Algorithms & Data Structures
+            </button>
+
+        </div>
+
+
+        <!-- NOTES GRID: NOTES WILL LOAD FROM FIRESTORE -->
+        <div class="category-grid" id="notesGrid">
+        </div>
+
+
+        <p id="noNotesMessage" class="no-books-message" hidden>
+            Sorry! No notes found.
+        </p>
+
+    </section>
+
+
+    <!-- ABOUT SECTION -->
+    <section class="about-section" id="about">
+
+        <h2>Knowledge Should Be <span>Free.</span></h2>
+
+        <p>
+            EduLibrary is an educational platform designed to help
+            students access useful learning resources in one place.
+            Our goal is to make education easier, accessible and
+            enjoyable for everyone.
+        </p>
+
+    </section>
+
+
+    <!-- CONTACT SECTION -->
+    <section class="contact-section" id="contact">
+
+        <div class="section-heading">
+            <h2>Get In <span>Touch.</span></h2>
+            <p>Have a question or suggestion? We would love to hear from you.</p>
+        </div>
+
+        <form class="contact-form" id="contactForm">
+
+            <input type="text" id="contactName"
+                placeholder="Your Name" aria-label="Your name" required>
+
+            <input type="email" id="contactEmail"
+                placeholder="Your Email" aria-label="Your email" required>
+
+            <textarea id="contactMessage"
+                placeholder="Write your message..."
+                aria-label="Your message" rows="5" required></textarea>
+
+            <button type="submit">Send Message →</button>
+
+            <p id="formMessage" aria-live="polite"></p>
+
+        </form>
+
+    </section>
+
+
+    <!-- FOOTER -->
+    <footer>
+
+        <p class="copyright">
+            © 2026 EduLibrary. All Rights Reserved.
+        </p>
+
+        <p style="margin-top: 10px;">
+            Learn Today, Grow Tomorrow. 💜
+        </p>
+
+    </footer>
+
+
+    <!-- BACK TO TOP BUTTON -->
+    <button id="backToTop" title="Back to Top" aria-label="Back to top">
+        ↑
+    </button>
+
+
+    <!-- JAVASCRIPT -->
+
+    <script src="language.js"></script>
+    <script type="module" src="script.js"></script>
+    <!-- AI STUDY ASSISTANT -->
+
+<div id="aiChatWidget">
+
+    <button id="aiChatToggle" type="button">
+        💜 AI Study Assistant
+    </button>
+
+    <div id="aiChatWindow" class="ai-chat-hidden">
+
+        <div class="ai-chat-header">
+            <div>
+                <h3>💜 EduLibrary AI</h3>
+                <small>Your Personal Study Assistant</small>
+            </div>
+
+            <button id="aiChatClose" type="button">✕</button>
+        </div>
+
+        <div id="aiChatMessages">
+            <div class="ai-message">
+                Assalam-o-Alaikum! 👋
+                How can I help you with your studies today?
+            </div>
+        </div>
+
+        <form id="aiChatForm">
+
+            <input
+                type="text"
+                id="aiChatInput"
+                placeholder="Ask your question..."
+                autocomplete="off"
+                required
+            >
+
+            <button type="submit" id="aiSendButton">
+                Send
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+</div>
+
+</div>
+
+<script src="ai.js"></script>
+
+</body>
+
+</html>
+
+
+```
